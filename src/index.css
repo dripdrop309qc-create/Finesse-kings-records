@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --bg-canvas: #070709;
+    --bg-console: #0e0e14;
+    --bg-rack: #14141d;
+    --border-hairline: rgba(255, 255, 255, 0.08);
+    --accent-gold: #d4af37;
+    --accent-gold-bright: #f5c451;
+    --accent-purple: #8b5cf6;
+  }
+
+  html,
+  body {
+    background-color: #070709;
+    color: #f7f5f0;
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: contain;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Custom studio range sliders optimized for iPhone touch */
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+  min-height: 36px;
+}
+
+input[type="range"].studio-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, rgba(139, 92, 246, 0.35), rgba(212, 175, 55, 0.45));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #f5c451 0%, #d4af37 65%, #9a761b 100%);
+  border: 2px solid #070709;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+  margin-top: -9px;
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].studio-slider:active::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+
+input[type="range"].studio-slider-purple::-webkit-slider-thumb {
+  background: linear-gradient(135deg, #c084fc 0%, #8b5cf6 65%, #6d28d9 100%);
+}
+
+/* Hide scrollbars cleanly in horizontal preset strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

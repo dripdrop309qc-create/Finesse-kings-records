@@ -1,0 +1,6 @@
+{
+  "name": "FINESSE KINGS RECORDS",
+  "description": "Mobile-first professional vocal recording studio with real-time Web Audio effects, DSP pitch correction, multitrack mixing, and AI production assistance.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
